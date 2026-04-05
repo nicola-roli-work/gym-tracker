@@ -420,45 +420,22 @@ body {
   color: var(--green);
 }
 
-/* Stick figure animation */
-.stick-figure-container {
-  display: flex;
-  justify-content: center;
-  padding: 16px 0;
+/* Video embed */
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  margin: 12px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
 }
-.stick-figure {
-  width: 120px;
-  height: 140px;
-}
-.stick-figure line, .stick-figure circle {
-  stroke: var(--accent);
-  stroke-width: 3;
-  stroke-linecap: round;
-  fill: none;
-}
-.stick-figure .weight {
-  stroke: var(--text-dim);
-  stroke-width: 4;
-}
-.stick-figure .moving {
-  animation: exerciseMove 2s ease-in-out infinite;
-  transform-origin: center;
-}
-@keyframes exerciseMove {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-@keyframes exerciseBend {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-25deg); }
-}
-@keyframes exerciseCurl {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-50deg); }
-}
-@keyframes exercisePush {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(10px); }
+.video-container iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
 }
 
 /* Nav bottom */
@@ -593,15 +570,8 @@ body {
 const TUTORIALS = {
   a1: {
     name: "Panca inclinata con manubri",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <line x1="40" y1="90" x2="80" y2="90" class="weight"/>
-      <line x1="60" y1="40" x2="60" y2="80"/>
-      <circle cx="60" cy="32" r="8"/>
-      <line x1="60" y1="50" x2="40" y2="65" class="moving"/>
-      <line x1="60" y1="50" x2="80" y2="65" class="moving"/>
-      <line x1="60" y1="80" x2="45" y2="110"/>
-      <line x1="60" y1="80" x2="75" y2="110"/>
-    </svg>`,
+    videoId: "hChjZQhX1Ls",
+    muscles: "Pettorali (parte alta), Deltoidi anteriori, Tricipiti",
     tips: [
       "Inclina la panca a 30 gradi",
       "Piedi ben piantati a terra, schiena aderente alla panca",
@@ -614,15 +584,8 @@ const TUTORIALS = {
   },
   a2: {
     name: "Chest press alla macchina",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <rect x="15" y="30" width="8" height="80" rx="2" fill="none" stroke="var(--text-dim)" stroke-width="2"/>
-      <line x1="60" y1="40" x2="60" y2="80"/>
-      <circle cx="60" cy="32" r="8"/>
-      <line x1="60" y1="50" x2="35" y2="55" class="moving"/>
-      <line x1="60" y1="50" x2="85" y2="55" class="moving"/>
-      <line x1="60" y1="80" x2="50" y2="110"/>
-      <line x1="60" y1="80" x2="70" y2="110"/>
-    </svg>`,
+    videoId: "3gM2jGQJffk",
+    muscles: "Pettorali, Deltoidi anteriori, Tricipiti",
     tips: [
       "Regola il sedile in modo che le impugnature siano all'altezza del petto",
       "Schiena ben aderente allo schienale",
@@ -634,14 +597,8 @@ const TUTORIALS = {
   },
   a3: {
     name: "Croci ai cavi (orizzontali)",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <line x1="60" y1="40" x2="60" y2="80"/>
-      <circle cx="60" cy="32" r="8"/>
-      <line x1="60" y1="50" x2="30" y2="50" class="moving"/>
-      <line x1="60" y1="50" x2="90" y2="50" class="moving"/>
-      <line x1="60" y1="80" x2="48" y2="115"/>
-      <line x1="60" y1="80" x2="72" y2="115"/>
-    </svg>`,
+    videoId: "fwN2ECQsvGg",
+    muscles: "Pettorali (parte centrale), Deltoidi anteriori",
     tips: [
       "Pulegge all'altezza delle spalle",
       "Un passo avanti rispetto ai cavi, busto leggermente inclinato",
@@ -654,16 +611,8 @@ const TUTORIALS = {
   },
   a4: {
     name: "Croci ai cavi dal basso verso l'alto",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <line x1="60" y1="40" x2="60" y2="80"/>
-      <circle cx="60" cy="32" r="8"/>
-      <line x1="60" y1="50" x2="30" y2="70"/>
-      <line x1="60" y1="50" x2="90" y2="70"/>
-      <line x1="30" y1="70" x2="50" y2="40" class="moving"/>
-      <line x1="90" y1="70" x2="70" y2="40" class="moving"/>
-      <line x1="60" y1="80" x2="48" y2="115"/>
-      <line x1="60" y1="80" x2="72" y2="115"/>
-    </svg>`,
+    videoId: "eQ_NBB6OBH4",
+    muscles: "Pettorali (parte alta/clavicolare), Deltoidi anteriori",
     tips: [
       "Pulegge in basso",
       "Porta le mani dal basso verso l'alto, davanti al viso",
@@ -675,15 +624,8 @@ const TUTORIALS = {
   },
   a5: {
     name: "Military press con bilanciere",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <line x1="20" y1="28" x2="100" y2="28" class="weight moving"/>
-      <line x1="60" y1="40" x2="60" y2="80"/>
-      <circle cx="60" cy="32" r="8"/>
-      <line x1="60" y1="45" x2="42" y2="28" class="moving"/>
-      <line x1="60" y1="45" x2="78" y2="28" class="moving"/>
-      <line x1="60" y1="80" x2="48" y2="115"/>
-      <line x1="60" y1="80" x2="72" y2="115"/>
-    </svg>`,
+    videoId: "CnBmiBqp-AI",
+    muscles: "Deltoidi (anteriori e laterali), Tricipiti, Trapezio",
     tips: [
       "Da seduto o in piedi, bilanciere all'altezza delle clavicole",
       "Presa leggermente piu' larga delle spalle",
@@ -696,14 +638,8 @@ const TUTORIALS = {
   },
   a6: {
     name: "Alzate laterali ai cavi",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <line x1="60" y1="40" x2="60" y2="80"/>
-      <circle cx="60" cy="32" r="8"/>
-      <line x1="60" y1="50" x2="30" y2="45" class="moving"/>
-      <line x1="60" y1="50" x2="90" y2="45" class="moving"/>
-      <line x1="60" y1="80" x2="48" y2="115"/>
-      <line x1="60" y1="80" x2="72" y2="115"/>
-    </svg>`,
+    videoId: "khw-jAsI50A",
+    muscles: "Deltoidi laterali",
     tips: [
       "Cavo dalla parte opposta, passa davanti o dietro il corpo",
       "Alza il braccio lateralmente fino all'altezza della spalla",
@@ -715,14 +651,8 @@ const TUTORIALS = {
   },
   a7: {
     name: "Estensione tricipiti sopra la testa al cavo",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <line x1="60" y1="45" x2="60" y2="85"/>
-      <circle cx="60" cy="37" r="8"/>
-      <line x1="60" y1="48" x2="55" y2="25" class="moving"/>
-      <line x1="60" y1="48" x2="65" y2="25" class="moving"/>
-      <line x1="60" y1="85" x2="48" y2="118"/>
-      <line x1="60" y1="85" x2="72" y2="118"/>
-    </svg>`,
+    videoId: "e2kDB5HnsyQ",
+    muscles: "Tricipiti (capo lungo)",
     tips: [
       "Di spalle al cavo, un piede avanti per stabilita'",
       "Gomiti vicino alla testa, puntano in avanti",
@@ -734,14 +664,8 @@ const TUTORIALS = {
   },
   a8: {
     name: "Pushdown tricipiti con corda",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <line x1="60" y1="45" x2="60" y2="85"/>
-      <circle cx="60" cy="37" r="8"/>
-      <line x1="60" y1="55" x2="50" y2="75" class="moving"/>
-      <line x1="60" y1="55" x2="70" y2="75" class="moving"/>
-      <line x1="60" y1="85" x2="48" y2="118"/>
-      <line x1="60" y1="85" x2="72" y2="118"/>
-    </svg>`,
+    videoId: "_w-HpW70nSQ",
+    muscles: "Tricipiti (capo laterale e mediale)",
     tips: [
       "In piedi davanti al cavo alto",
       "Gomiti aderenti ai fianchi, fermi",
@@ -754,14 +678,8 @@ const TUTORIALS = {
   },
   a9: {
     name: "French press con manubrio",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <line x1="60" y1="45" x2="60" y2="85"/>
-      <circle cx="60" cy="37" r="8"/>
-      <line x1="60" y1="48" x2="55" y2="25" class="moving"/>
-      <line x1="55" y1="22" x2="55" y2="15" class="weight moving"/>
-      <line x1="60" y1="85" x2="48" y2="118"/>
-      <line x1="60" y1="85" x2="72" y2="118"/>
-    </svg>`,
+    videoId: "dZBHF9PrCso",
+    muscles: "Tricipiti (capo lungo, isolamento)",
     tips: [
       "Un braccio alla volta, manubrio dietro la testa",
       "Gomito punta verso il soffitto, fermo",
@@ -774,16 +692,8 @@ const TUTORIALS = {
   },
   b1: {
     name: "Squat bulgaro",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <rect x="80" y="70" width="30" height="6" rx="2" fill="none" stroke="var(--text-dim)" stroke-width="2"/>
-      <line x1="55" y1="40" x2="55" y2="65"/>
-      <circle cx="55" cy="32" r="8"/>
-      <line x1="55" y1="50" x2="40" y2="70"/>
-      <line x1="55" y1="50" x2="70" y2="70"/>
-      <line x1="55" y1="65" x2="40" y2="95" class="moving"/>
-      <line x1="55" y1="65" x2="82" y2="72"/>
-      <line x1="40" y1="95" x2="35" y2="120"/>
-    </svg>`,
+    videoId: "2C-uNgKwPLE",
+    muscles: "Quadricipiti, Glutei, Femorali",
     tips: [
       "Piede posteriore appoggiato su panca dietro di te",
       "Piede anteriore abbastanza avanti da permettere il ginocchio a 90 gradi",
@@ -796,13 +706,8 @@ const TUTORIALS = {
   },
   b2: {
     name: "Leg press 45 gradi",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <line x1="20" y1="110" x2="100" y2="40" stroke="var(--text-dim)" stroke-width="2"/>
-      <circle cx="45" cy="85" r="8"/>
-      <line x1="45" y1="90" x2="55" y2="100"/>
-      <line x1="55" y1="100" x2="65" y2="75" class="moving"/>
-      <line x1="65" y1="75" x2="72" y2="62" class="moving"/>
-    </svg>`,
+    videoId: "4SJSEMZZs34",
+    muscles: "Quadricipiti, Glutei, Femorali",
     tips: [
       "Piedi alla larghezza delle spalle sulla pedana",
       "Schiena ben aderente allo schienale",
@@ -815,12 +720,8 @@ const TUTORIALS = {
   },
   b3: {
     name: "Leg extension",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <rect x="30" y="55" width="40" height="6" rx="2" fill="none" stroke="var(--text-dim)" stroke-width="2"/>
-      <circle cx="55" cy="50" r="8"/>
-      <line x1="55" y1="55" x2="55" y2="75"/>
-      <line x1="55" y1="75" x2="75" y2="95" class="moving"/>
-    </svg>`,
+    videoId: "IhuboUEej7Y",
+    muscles: "Quadricipiti (retto femorale, vasti)",
     tips: [
       "Regola il rullo appena sopra le caviglie",
       "Schiena aderente allo schienale",
@@ -833,12 +734,8 @@ const TUTORIALS = {
   },
   b4: {
     name: "Leg curl",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <rect x="20" y="55" width="80" height="6" rx="2" fill="none" stroke="var(--text-dim)" stroke-width="2"/>
-      <circle cx="35" cy="50" r="8"/>
-      <line x1="35" y1="55" x2="80" y2="55"/>
-      <line x1="80" y1="55" x2="85" y2="80" class="moving"/>
-    </svg>`,
+    videoId: "IhuboUEej7Y",
+    muscles: "Femorali (bicipite femorale), Polpacci",
     tips: [
       "Sdraiato a pancia in giu', rullo sopra i talloni",
       "Contrai i femorali portando i talloni verso i glutei",
@@ -850,14 +747,8 @@ const TUTORIALS = {
   },
   b5: {
     name: "Hip thrust",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <rect x="10" y="65" width="30" height="6" rx="2" fill="none" stroke="var(--text-dim)" stroke-width="2"/>
-      <line x1="25" y1="65" x2="60" y2="55" class="moving"/>
-      <circle cx="30" cy="58" r="8"/>
-      <line x1="60" y1="55" x2="75" y2="55"/>
-      <line x1="75" y1="55" x2="75" y2="90"/>
-      <line x1="55" y1="50" x2="55" y2="48" class="weight"/>
-    </svg>`,
+    videoId: "Zia7LSSK6fk",
+    muscles: "Glutei (grande gluteo), Femorali",
     tips: [
       "Parte alta della schiena appoggiata sulla panca",
       "Piedi alla larghezza delle spalle, ginocchia a 90 gradi in alto",
@@ -870,14 +761,8 @@ const TUTORIALS = {
   },
   b6: {
     name: "Calf raise da seduto",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <rect x="30" y="55" width="40" height="6" rx="2" fill="none" stroke="var(--text-dim)" stroke-width="2"/>
-      <circle cx="50" cy="48" r="8"/>
-      <line x1="50" y1="55" x2="50" y2="75"/>
-      <line x1="50" y1="75" x2="50" y2="95"/>
-      <line x1="50" y1="95" x2="50" y2="105" class="moving"/>
-      <line x1="45" y1="78" x2="55" y2="78" class="weight"/>
-    </svg>`,
+    videoId: "3EUw1_V0SEk",
+    muscles: "Soleo, Gastrocnemio",
     tips: [
       "Seduto alla macchina, cuscinetto sulle ginocchia",
       "Punte dei piedi sul bordo della pedana",
@@ -890,15 +775,8 @@ const TUTORIALS = {
   },
   c1: {
     name: "Lat machine presa larga",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <line x1="20" y1="15" x2="100" y2="15" class="weight"/>
-      <line x1="60" y1="45" x2="60" y2="85"/>
-      <circle cx="60" cy="37" r="8"/>
-      <line x1="60" y1="48" x2="35" y2="30" class="moving"/>
-      <line x1="60" y1="48" x2="85" y2="30" class="moving"/>
-      <line x1="60" y1="85" x2="48" y2="118"/>
-      <line x1="60" y1="85" x2="72" y2="118"/>
-    </svg>`,
+    videoId: "CAwf7n6Luuc",
+    muscles: "Dorsali (gran dorsale), Romboidi, Bicipiti",
     tips: [
       "Presa larga, leggermente piu' larga delle spalle",
       "Petto in fuori, leggera inclinazione indietro",
@@ -911,15 +789,8 @@ const TUTORIALS = {
   },
   c2: {
     name: "Lat machine presa neutra stretta",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <line x1="50" y1="15" x2="70" y2="15" class="weight"/>
-      <line x1="60" y1="45" x2="60" y2="85"/>
-      <circle cx="60" cy="37" r="8"/>
-      <line x1="60" y1="48" x2="50" y2="28" class="moving"/>
-      <line x1="60" y1="48" x2="70" y2="28" class="moving"/>
-      <line x1="60" y1="85" x2="48" y2="118"/>
-      <line x1="60" y1="85" x2="72" y2="118"/>
-    </svg>`,
+    videoId: "4VhN4FMDyNA",
+    muscles: "Dorsali (parte bassa), Romboidi, Bicipiti",
     tips: [
       "Usa la maniglia a presa neutra (palmi uno verso l'altro)",
       "Stessi principi della presa larga",
@@ -931,15 +802,8 @@ const TUTORIALS = {
   },
   c3: {
     name: "Rematore chest-supported",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <line x1="30" y1="40" x2="80" y2="70" stroke="var(--text-dim)" stroke-width="2"/>
-      <circle cx="42" cy="40" r="8"/>
-      <line x1="45" y1="45" x2="70" y2="60"/>
-      <line x1="50" y1="50" x2="42" y2="80" class="moving"/>
-      <line x1="65" y1="58" x2="57" y2="88" class="moving"/>
-      <line x1="70" y1="65" x2="80" y2="95"/>
-      <line x1="70" y1="65" x2="90" y2="90"/>
-    </svg>`,
+    videoId: "9zkP4Cd_cz0",
+    muscles: "Dorsali, Romboidi, Trapezio, Deltoidi posteriori",
     tips: [
       "Petto appoggiato sulla panca inclinata a 45 gradi",
       "Braccia penzoloni con un manubrio per mano",
@@ -952,14 +816,8 @@ const TUTORIALS = {
   },
   c4: {
     name: "Pulley da seduto",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <line x1="60" y1="45" x2="60" y2="85"/>
-      <circle cx="60" cy="37" r="8"/>
-      <line x1="60" y1="55" x2="30" y2="60" class="moving"/>
-      <line x1="60" y1="55" x2="30" y2="55" class="moving"/>
-      <line x1="60" y1="85" x2="48" y2="115"/>
-      <line x1="60" y1="85" x2="72" y2="115"/>
-    </svg>`,
+    videoId: "sP_4vybjVJs",
+    muscles: "Dorsali, Romboidi, Trapezio, Bicipiti",
     tips: [
       "Seduto con i piedi sugli appoggi, ginocchia leggermente flesse",
       "Petto in fuori, schiena dritta",
@@ -972,14 +830,8 @@ const TUTORIALS = {
   },
   c5: {
     name: "Face pull al cavo",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <line x1="60" y1="45" x2="60" y2="85"/>
-      <circle cx="60" cy="37" r="8"/>
-      <line x1="60" y1="48" x2="40" y2="38" class="moving"/>
-      <line x1="60" y1="48" x2="80" y2="38" class="moving"/>
-      <line x1="60" y1="85" x2="48" y2="118"/>
-      <line x1="60" y1="85" x2="72" y2="118"/>
-    </svg>`,
+    videoId: "VdnHXklRQW8",
+    muscles: "Deltoidi posteriori, Trapezio, Romboidi, Cuffia dei rotatori",
     tips: [
       "Cavo all'altezza del viso con corda",
       "Tira la corda verso il viso, aprendo i gomiti",
@@ -992,15 +844,8 @@ const TUTORIALS = {
   },
   c6: {
     name: "Curl su panca inclinata 60 gradi",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <line x1="35" y1="35" x2="75" y2="70" stroke="var(--text-dim)" stroke-width="2"/>
-      <circle cx="45" cy="38" r="8"/>
-      <line x1="48" y1="43" x2="65" y2="58"/>
-      <line x1="52" y1="48" x2="48" y2="75" class="moving"/>
-      <line x1="65" y1="60" x2="60" y2="88" class="moving"/>
-      <line x1="65" y1="65" x2="75" y2="95"/>
-      <line x1="65" y1="65" x2="85" y2="90"/>
-    </svg>`,
+    videoId: "0U7xqYDSfxQ",
+    muscles: "Bicipiti (capo lungo, stretch massimo)",
     tips: [
       "Sdraiato su panca inclinata a 60 gradi",
       "Braccia penzoloni ai lati con manubri",
@@ -1013,16 +858,8 @@ const TUTORIALS = {
   },
   c7: {
     name: "Hammer curl",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <line x1="60" y1="45" x2="60" y2="85"/>
-      <circle cx="60" cy="37" r="8"/>
-      <line x1="60" y1="55" x2="40" y2="70"/>
-      <line x1="40" y1="70" x2="42" y2="55" class="moving"/>
-      <line x1="60" y1="55" x2="80" y2="70"/>
-      <line x1="80" y1="70" x2="78" y2="55" class="moving"/>
-      <line x1="60" y1="85" x2="48" y2="118"/>
-      <line x1="60" y1="85" x2="72" y2="118"/>
-    </svg>`,
+    videoId: "8XLxfXROrTo",
+    muscles: "Brachiale, Brachioradiale, Bicipiti",
     tips: [
       "In piedi, manubri ai lati con presa neutra (pollici in alto)",
       "Curl verso le spalle mantenendo la presa neutra",
@@ -1034,14 +871,8 @@ const TUTORIALS = {
   },
   c8: {
     name: "Spider curl su panca inclinata",
-    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
-      <line x1="30" y1="70" x2="80" y2="40" stroke="var(--text-dim)" stroke-width="2"/>
-      <circle cx="70" cy="42" r="8"/>
-      <line x1="65" y1="47" x2="45" y2="58"/>
-      <line x1="55" y1="53" x2="52" y2="80" class="moving"/>
-      <line x1="45" y1="60" x2="35" y2="90"/>
-      <line x1="45" y1="60" x2="25" y2="85"/>
-    </svg>`,
+    videoId: "CITtSuda0Fg",
+    muscles: "Bicipiti (contrazione massima, isolamento)",
     tips: [
       "A pancia in giu' sulla panca inclinata",
       "Braccio pende lungo lo schienale della panca",
@@ -1268,7 +1099,11 @@ function showTutorial(exerciseId) {
   document.getElementById('tutorialTitle').textContent = tut.name;
 
   let html = '';
-  html += `<div class="stick-figure-container">${tut.svg}</div>`;
+  html += `<div class="video-container">`;
+  html += `<iframe src="https://www.youtube.com/embed/${tut.videoId}?rel=0&modestbranding=1" allowfullscreen></iframe>`;
+  html += `</div>`;
+  html += `<h3 style="margin-top:4px;">Muscoli coinvolti</h3>`;
+  html += `<p style="font-size:13px;color:var(--accent);font-weight:600;margin-bottom:8px;">${tut.muscles}</p>`;
   html += `<h3>Come eseguirlo</h3><ul>`;
   tut.tips.forEach(t => html += `<li>${t}</li>`);
   html += `</ul>`;
@@ -1283,6 +1118,8 @@ function showTutorial(exerciseId) {
 
 function closeTutorial() {
   document.getElementById('tutorialModal').classList.remove('active');
+  // Stop video playback
+  document.getElementById('tutorialContent').innerHTML = '';
 }
 
 // ============================================================
