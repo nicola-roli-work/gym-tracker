@@ -16,13 +16,14 @@
   --accent-light: rgba(232,101,51,0.08);
   --green: #2a9d5c;
   --green-light: rgba(42,157,92,0.08);
-  --orange: #e8a533;
   --red: #d44;
   --text: #1a1a1a;
   --text-dim: #777;
   --border: #e0dbd4;
   --radius: 14px;
   --section-bg: rgba(232,101,51,0.05);
+  --info: #3b82f6;
+  --info-light: rgba(59,130,246,0.08);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -75,22 +76,24 @@ body {
   display: flex;
   gap: 0;
   padding: 12px 16px;
-  overflow-x: auto;
 }
 .tab {
   flex: 1;
   min-width: 0;
-  padding: 12px 6px;
+  padding: 10px 4px;
   text-align: center;
   background: var(--card);
   border: 1px solid var(--border);
   color: var(--text-dim);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s;
   text-transform: uppercase;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.2px;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .tab:first-child { border-radius: var(--radius) 0 0 var(--radius); }
 .tab:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
@@ -106,7 +109,18 @@ body {
 
 /* Muscle Group Section */
 .muscle-group {
-  margin: 16px 0 8px;
+  margin: 14px 0 0;
+}
+.muscle-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--section-bg);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--accent);
+  cursor: pointer;
+  user-select: none;
 }
 .muscle-group-title {
   font-size: 13px;
@@ -114,11 +128,16 @@ body {
   text-transform: uppercase;
   letter-spacing: 1px;
   color: var(--accent);
-  padding: 10px 16px;
-  background: var(--section-bg);
-  border-radius: var(--radius);
-  border-left: 4px solid var(--accent);
 }
+.muscle-group-chevron {
+  font-size: 14px;
+  color: var(--accent);
+  transition: transform 0.2s;
+  font-weight: 800;
+}
+.muscle-group.collapsed .muscle-group-chevron { transform: rotate(-90deg); }
+.muscle-group-exercises {}
+.muscle-group.collapsed .muscle-group-exercises { display: none; }
 
 /* Exercise Card */
 .exercise-card {
@@ -130,29 +149,48 @@ body {
   box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 .exercise-header {
-  padding: 14px 16px;
+  padding: 12px 16px;
   cursor: pointer;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
 }
 .exercise-name {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   flex: 1;
   color: var(--text);
 }
+.exercise-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
 .exercise-meta {
-  font-size: 12px;
-  color: var(--text-dim);
-  margin-left: 8px;
+  font-size: 11px;
   white-space: nowrap;
   font-weight: 600;
   background: var(--accent-light);
-  padding: 3px 10px;
+  padding: 3px 8px;
   border-radius: 20px;
   color: var(--accent);
 }
+.tutorial-btn {
+  background: var(--info-light);
+  border: none;
+  color: var(--info);
+  font-size: 13px;
+  font-weight: 800;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tutorial-btn:active { opacity: 0.7; }
 .exercise-body {
   display: none;
   padding: 0 16px 16px;
@@ -202,10 +240,10 @@ body {
   margin-bottom: 6px;
 }
 .set-label {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-dim);
-  width: 44px;
+  width: 36px;
   flex-shrink: 0;
 }
 .set-input {
@@ -213,7 +251,7 @@ body {
   border: 1.5px solid var(--border);
   border-radius: 10px;
   color: var(--text);
-  padding: 10px 8px;
+  padding: 10px 6px;
   font-size: 16px;
   font-weight: 600;
   width: 100%;
@@ -238,7 +276,7 @@ body {
   margin-bottom: 2px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.3px;
 }
 
 /* Save button */
@@ -343,9 +381,9 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 24px;
-  max-width: 400px;
+  max-width: 420px;
   width: 100%;
-  max-height: 80vh;
+  max-height: 85vh;
   overflow-y: auto;
 }
 .modal h2 { margin-bottom: 16px; font-size: 18px; font-weight: 800; }
@@ -366,6 +404,62 @@ body {
 .btn-primary { background: var(--accent); color: white; border-color: var(--accent) !important; }
 .btn-secondary { background: var(--card); color: var(--text); }
 .btn-danger { background: var(--red); color: white; border-color: var(--red) !important; }
+
+/* Tutorial modal */
+.tutorial-content { line-height: 1.6; }
+.tutorial-content h3 { color: var(--accent); margin: 12px 0 6px; font-size: 14px; }
+.tutorial-content ul { padding-left: 18px; margin: 6px 0; }
+.tutorial-content li { font-size: 13px; margin: 4px 0; color: var(--text-dim); }
+.tutorial-content .tip {
+  background: var(--green-light);
+  border-left: 3px solid var(--green);
+  padding: 8px 12px;
+  border-radius: 0 8px 8px 0;
+  margin: 10px 0;
+  font-size: 13px;
+  color: var(--green);
+}
+
+/* Stick figure animation */
+.stick-figure-container {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+}
+.stick-figure {
+  width: 120px;
+  height: 140px;
+}
+.stick-figure line, .stick-figure circle {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  fill: none;
+}
+.stick-figure .weight {
+  stroke: var(--text-dim);
+  stroke-width: 4;
+}
+.stick-figure .moving {
+  animation: exerciseMove 2s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes exerciseMove {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes exerciseBend {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-25deg); }
+}
+@keyframes exerciseCurl {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-50deg); }
+}
+@keyframes exercisePush {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
 
 /* Nav bottom */
 .bottom-nav {
@@ -427,7 +521,6 @@ body {
   </div>
 </div>
 
-<!-- Bottom Navigation -->
 <div class="bottom-nav">
   <div class="nav-item active" onclick="showView('workout')">
     <span class="nav-icon">&#9883;</span>
@@ -443,18 +536,16 @@ body {
   </div>
 </div>
 
-<!-- WORKOUT VIEW -->
 <div id="view-workout" class="view active">
   <div class="tabs">
-    <div class="tab active" onclick="selectDay('A')">A - Petto/Spalle/Tri</div>
+    <div class="tab active" onclick="selectDay('A')">A - Petto Spalle Tri</div>
     <div class="tab" onclick="selectDay('B')">B - Gambe</div>
-    <div class="tab" onclick="selectDay('C')">C - Schiena/Bi</div>
+    <div class="tab" onclick="selectDay('C')">C - Schiena Bi</div>
   </div>
   <div id="exerciseList"></div>
   <button class="save-workout-btn" id="saveBtn" onclick="saveWorkout()">Salva Allenamento</button>
 </div>
 
-<!-- HISTORY VIEW -->
 <div id="view-history" class="view">
   <div class="tabs">
     <div class="tab active" onclick="filterHistory('all')">Tutti</div>
@@ -465,7 +556,6 @@ body {
   <div id="historyList"></div>
 </div>
 
-<!-- PROGRESS VIEW -->
 <div id="view-progress" class="view">
   <div class="tabs">
     <div class="tab active" onclick="showProgress('A')">Giorno A</div>
@@ -475,19 +565,495 @@ body {
   <div id="progressList"></div>
 </div>
 
-<!-- Confirm Modal -->
 <div class="modal-overlay" id="confirmModal">
   <div class="modal">
     <h2 id="confirmTitle">Conferma</h2>
     <p id="confirmMessage"></p>
     <div class="modal-actions">
       <button class="btn-secondary" onclick="closeModal()">Annulla</button>
-      <button class="btn-danger" id="confirmBtn" onclick="">Conferma</button>
+      <button class="btn-danger" id="confirmBtn">Conferma</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="tutorialModal" onclick="if(event.target===this)closeTutorial()">
+  <div class="modal">
+    <h2 id="tutorialTitle"></h2>
+    <div class="tutorial-content" id="tutorialContent"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="closeTutorial()">Ho capito</button>
     </div>
   </div>
 </div>
 
 <script>
+// ============================================================
+// TUTORIALS
+// ============================================================
+const TUTORIALS = {
+  a1: {
+    name: "Panca inclinata con manubri",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <line x1="40" y1="90" x2="80" y2="90" class="weight"/>
+      <line x1="60" y1="40" x2="60" y2="80"/>
+      <circle cx="60" cy="32" r="8"/>
+      <line x1="60" y1="50" x2="40" y2="65" class="moving"/>
+      <line x1="60" y1="50" x2="80" y2="65" class="moving"/>
+      <line x1="60" y1="80" x2="45" y2="110"/>
+      <line x1="60" y1="80" x2="75" y2="110"/>
+    </svg>`,
+    tips: [
+      "Inclina la panca a 30 gradi",
+      "Piedi ben piantati a terra, schiena aderente alla panca",
+      "Scendi con i manubri fino a petto, gomiti a 45 gradi",
+      "Spingi verso l'alto senza bloccare i gomiti",
+      "Controlla la fase negativa (discesa) in 2-3 secondi",
+    ],
+    common_errors: ["Inclinazione troppo alta (diventa spalle)", "Rimbalzare i manubri sul petto", "Inarcare eccessivamente la schiena"],
+    tip: "Immagina di spingere i manubri verso il soffitto convergendo leggermente verso il centro."
+  },
+  a2: {
+    name: "Chest press alla macchina",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <rect x="15" y="30" width="8" height="80" rx="2" fill="none" stroke="var(--text-dim)" stroke-width="2"/>
+      <line x1="60" y1="40" x2="60" y2="80"/>
+      <circle cx="60" cy="32" r="8"/>
+      <line x1="60" y1="50" x2="35" y2="55" class="moving"/>
+      <line x1="60" y1="50" x2="85" y2="55" class="moving"/>
+      <line x1="60" y1="80" x2="50" y2="110"/>
+      <line x1="60" y1="80" x2="70" y2="110"/>
+    </svg>`,
+    tips: [
+      "Regola il sedile in modo che le impugnature siano all'altezza del petto",
+      "Schiena ben aderente allo schienale",
+      "Spingi in avanti controllando il movimento",
+      "Non estendere completamente le braccia a fine corsa",
+    ],
+    common_errors: ["Sedile troppo alto o basso", "Staccare la schiena dallo schienale"],
+    tip: "Ottimo esercizio per isolare il petto senza preoccuparsi della stabilizzazione."
+  },
+  a3: {
+    name: "Croci ai cavi (orizzontali)",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <line x1="60" y1="40" x2="60" y2="80"/>
+      <circle cx="60" cy="32" r="8"/>
+      <line x1="60" y1="50" x2="30" y2="50" class="moving"/>
+      <line x1="60" y1="50" x2="90" y2="50" class="moving"/>
+      <line x1="60" y1="80" x2="48" y2="115"/>
+      <line x1="60" y1="80" x2="72" y2="115"/>
+    </svg>`,
+    tips: [
+      "Pulegge all'altezza delle spalle",
+      "Un passo avanti rispetto ai cavi, busto leggermente inclinato",
+      "Braccia quasi distese con leggera flessione ai gomiti",
+      "Porta le mani davanti al petto come per abbracciare un albero",
+      "Torna lentamente alla posizione di partenza",
+    ],
+    common_errors: ["Usare troppo peso e piegare i gomiti", "Movimento troppo rapido"],
+    tip: "Concentrati sulla contrazione del petto, non sulla quantita' di peso."
+  },
+  a4: {
+    name: "Croci ai cavi dal basso verso l'alto",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <line x1="60" y1="40" x2="60" y2="80"/>
+      <circle cx="60" cy="32" r="8"/>
+      <line x1="60" y1="50" x2="30" y2="70"/>
+      <line x1="60" y1="50" x2="90" y2="70"/>
+      <line x1="30" y1="70" x2="50" y2="40" class="moving"/>
+      <line x1="90" y1="70" x2="70" y2="40" class="moving"/>
+      <line x1="60" y1="80" x2="48" y2="115"/>
+      <line x1="60" y1="80" x2="72" y2="115"/>
+    </svg>`,
+    tips: [
+      "Pulegge in basso",
+      "Porta le mani dal basso verso l'alto, davanti al viso",
+      "Il movimento segue un arco, come aprire le ali",
+      "Concentrati sulla parte alta del petto",
+    ],
+    common_errors: ["Ruotare il busto durante il movimento", "Usare lo slancio"],
+    tip: "Questo esercizio colpisce la parte clavicolare (alta) del petto."
+  },
+  a5: {
+    name: "Military press con bilanciere",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <line x1="20" y1="28" x2="100" y2="28" class="weight moving"/>
+      <line x1="60" y1="40" x2="60" y2="80"/>
+      <circle cx="60" cy="32" r="8"/>
+      <line x1="60" y1="45" x2="42" y2="28" class="moving"/>
+      <line x1="60" y1="45" x2="78" y2="28" class="moving"/>
+      <line x1="60" y1="80" x2="48" y2="115"/>
+      <line x1="60" y1="80" x2="72" y2="115"/>
+    </svg>`,
+    tips: [
+      "Da seduto o in piedi, bilanciere all'altezza delle clavicole",
+      "Presa leggermente piu' larga delle spalle",
+      "Spingi verso l'alto passando davanti al viso",
+      "Blocca in alto senza iperestendere",
+      "Scendi controllato fino alle clavicole",
+    ],
+    common_errors: ["Inarcare la schiena", "Non completare il range di movimento", "Presa troppo larga"],
+    tip: "Attiva bene il core per proteggere la schiena."
+  },
+  a6: {
+    name: "Alzate laterali ai cavi",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <line x1="60" y1="40" x2="60" y2="80"/>
+      <circle cx="60" cy="32" r="8"/>
+      <line x1="60" y1="50" x2="30" y2="45" class="moving"/>
+      <line x1="60" y1="50" x2="90" y2="45" class="moving"/>
+      <line x1="60" y1="80" x2="48" y2="115"/>
+      <line x1="60" y1="80" x2="72" y2="115"/>
+    </svg>`,
+    tips: [
+      "Cavo dalla parte opposta, passa davanti o dietro il corpo",
+      "Alza il braccio lateralmente fino all'altezza della spalla",
+      "Leggera flessione al gomito",
+      "Controlla la discesa, non far cadere il peso",
+    ],
+    common_errors: ["Alzare oltre la spalla", "Usare il corpo per dare slancio", "Ruotare il polso"],
+    tip: "Pensa di versare una brocca d'acqua in cima al movimento."
+  },
+  a7: {
+    name: "Estensione tricipiti sopra la testa al cavo",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <line x1="60" y1="45" x2="60" y2="85"/>
+      <circle cx="60" cy="37" r="8"/>
+      <line x1="60" y1="48" x2="55" y2="25" class="moving"/>
+      <line x1="60" y1="48" x2="65" y2="25" class="moving"/>
+      <line x1="60" y1="85" x2="48" y2="118"/>
+      <line x1="60" y1="85" x2="72" y2="118"/>
+    </svg>`,
+    tips: [
+      "Di spalle al cavo, un piede avanti per stabilita'",
+      "Gomiti vicino alla testa, puntano in avanti",
+      "Estendi le braccia sopra la testa",
+      "Solo gli avambracci si muovono, i gomiti restano fermi",
+    ],
+    common_errors: ["Allargare i gomiti", "Muovere le spalle", "Usare troppo peso"],
+    tip: "Senti lo stretch del tricipite nella fase negativa, controllala bene."
+  },
+  a8: {
+    name: "Pushdown tricipiti con corda",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <line x1="60" y1="45" x2="60" y2="85"/>
+      <circle cx="60" cy="37" r="8"/>
+      <line x1="60" y1="55" x2="50" y2="75" class="moving"/>
+      <line x1="60" y1="55" x2="70" y2="75" class="moving"/>
+      <line x1="60" y1="85" x2="48" y2="118"/>
+      <line x1="60" y1="85" x2="72" y2="118"/>
+    </svg>`,
+    tips: [
+      "In piedi davanti al cavo alto",
+      "Gomiti aderenti ai fianchi, fermi",
+      "Spingi la corda verso il basso estendendo gli avambracci",
+      "A fine corsa, apri leggermente la corda verso i lati",
+      "Risali lentamente fino a 90 gradi",
+    ],
+    common_errors: ["Staccare i gomiti dai fianchi", "Chinarsi in avanti usando il peso del corpo"],
+    tip: "L'apertura finale della corda attiva il capo laterale del tricipite."
+  },
+  a9: {
+    name: "French press con manubrio",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <line x1="60" y1="45" x2="60" y2="85"/>
+      <circle cx="60" cy="37" r="8"/>
+      <line x1="60" y1="48" x2="55" y2="25" class="moving"/>
+      <line x1="55" y1="22" x2="55" y2="15" class="weight moving"/>
+      <line x1="60" y1="85" x2="48" y2="118"/>
+      <line x1="60" y1="85" x2="72" y2="118"/>
+    </svg>`,
+    tips: [
+      "Un braccio alla volta, manubrio dietro la testa",
+      "Gomito punta verso il soffitto, fermo",
+      "Estendi l'avambraccio verso l'alto",
+      "Controlla la discesa dietro la testa",
+      "Con l'altra mano puoi stabilizzare il gomito",
+    ],
+    common_errors: ["Muovere il gomito", "Andare troppo veloci nella discesa"],
+    tip: "Ottimo per lavorare in isolamento su un tricipite alla volta."
+  },
+  b1: {
+    name: "Squat bulgaro",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <rect x="80" y="70" width="30" height="6" rx="2" fill="none" stroke="var(--text-dim)" stroke-width="2"/>
+      <line x1="55" y1="40" x2="55" y2="65"/>
+      <circle cx="55" cy="32" r="8"/>
+      <line x1="55" y1="50" x2="40" y2="70"/>
+      <line x1="55" y1="50" x2="70" y2="70"/>
+      <line x1="55" y1="65" x2="40" y2="95" class="moving"/>
+      <line x1="55" y1="65" x2="82" y2="72"/>
+      <line x1="40" y1="95" x2="35" y2="120"/>
+    </svg>`,
+    tips: [
+      "Piede posteriore appoggiato su panca dietro di te",
+      "Piede anteriore abbastanza avanti da permettere il ginocchio a 90 gradi",
+      "Scendi fino a che il ginocchio posteriore sfiora il pavimento",
+      "Mantieni il busto eretto",
+      "Spingi col tallone del piede anteriore per risalire",
+    ],
+    common_errors: ["Piede anteriore troppo vicino alla panca", "Ginocchio anteriore che supera la punta del piede", "Inclinarsi in avanti"],
+    tip: "Se perdi equilibrio, allarga leggermente il piede anteriore di lato."
+  },
+  b2: {
+    name: "Leg press 45 gradi",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <line x1="20" y1="110" x2="100" y2="40" stroke="var(--text-dim)" stroke-width="2"/>
+      <circle cx="45" cy="85" r="8"/>
+      <line x1="45" y1="90" x2="55" y2="100"/>
+      <line x1="55" y1="100" x2="65" y2="75" class="moving"/>
+      <line x1="65" y1="75" x2="72" y2="62" class="moving"/>
+    </svg>`,
+    tips: [
+      "Piedi alla larghezza delle spalle sulla pedana",
+      "Schiena ben aderente allo schienale",
+      "Scendi fino a circa 90 gradi alle ginocchia",
+      "Spingi con tutta la pianta del piede",
+      "Non bloccare le ginocchia in estensione",
+    ],
+    common_errors: ["Staccare la zona lombare dallo schienale", "Scendere troppo e arrotondare la schiena", "Bloccare le ginocchia"],
+    tip: "Piedi piu' alti sulla pedana = piu' glutei e femorali. Piu' bassi = piu' quadricipiti."
+  },
+  b3: {
+    name: "Leg extension",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <rect x="30" y="55" width="40" height="6" rx="2" fill="none" stroke="var(--text-dim)" stroke-width="2"/>
+      <circle cx="55" cy="50" r="8"/>
+      <line x1="55" y1="55" x2="55" y2="75"/>
+      <line x1="55" y1="75" x2="75" y2="95" class="moving"/>
+    </svg>`,
+    tips: [
+      "Regola il rullo appena sopra le caviglie",
+      "Schiena aderente allo schienale",
+      "Estendi le gambe fino a contrazione completa del quadricipite",
+      "Tieni la contrazione in alto per un secondo",
+      "Scendi lentamente controllando",
+    ],
+    common_errors: ["Usare lo slancio", "Non completare l'estensione", "Staccare la schiena"],
+    tip: "Punta i piedi verso l'alto (dorsi-flessione) per attivare di piu' il vasto mediale."
+  },
+  b4: {
+    name: "Leg curl",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <rect x="20" y="55" width="80" height="6" rx="2" fill="none" stroke="var(--text-dim)" stroke-width="2"/>
+      <circle cx="35" cy="50" r="8"/>
+      <line x1="35" y1="55" x2="80" y2="55"/>
+      <line x1="80" y1="55" x2="85" y2="80" class="moving"/>
+    </svg>`,
+    tips: [
+      "Sdraiato a pancia in giu', rullo sopra i talloni",
+      "Contrai i femorali portando i talloni verso i glutei",
+      "Mantieni i fianchi premuti contro la panca",
+      "Scendi lentamente controllando la negativa",
+    ],
+    common_errors: ["Alzare i fianchi dalla panca", "Usare lo slancio", "Range di movimento incompleto"],
+    tip: "Contrai i glutei per stabilizzare i fianchi durante il movimento."
+  },
+  b5: {
+    name: "Hip thrust",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <rect x="10" y="65" width="30" height="6" rx="2" fill="none" stroke="var(--text-dim)" stroke-width="2"/>
+      <line x1="25" y1="65" x2="60" y2="55" class="moving"/>
+      <circle cx="30" cy="58" r="8"/>
+      <line x1="60" y1="55" x2="75" y2="55"/>
+      <line x1="75" y1="55" x2="75" y2="90"/>
+      <line x1="55" y1="50" x2="55" y2="48" class="weight"/>
+    </svg>`,
+    tips: [
+      "Parte alta della schiena appoggiata sulla panca",
+      "Piedi alla larghezza delle spalle, ginocchia a 90 gradi in alto",
+      "Bilanciere o peso appoggiato sulle anche",
+      "Spingi con i talloni e contrai i glutei in alto",
+      "Mento al petto per evitare di iperestendere la schiena",
+    ],
+    common_errors: ["Iperestendere la zona lombare", "Piedi troppo vicini o lontani", "Non contrarre i glutei in cima"],
+    tip: "Il gluteo deve fare il lavoro, non la zona lombare. Stringi forte in alto."
+  },
+  b6: {
+    name: "Calf raise da seduto",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <rect x="30" y="55" width="40" height="6" rx="2" fill="none" stroke="var(--text-dim)" stroke-width="2"/>
+      <circle cx="50" cy="48" r="8"/>
+      <line x1="50" y1="55" x2="50" y2="75"/>
+      <line x1="50" y1="75" x2="50" y2="95"/>
+      <line x1="50" y1="95" x2="50" y2="105" class="moving"/>
+      <line x1="45" y1="78" x2="55" y2="78" class="weight"/>
+    </svg>`,
+    tips: [
+      "Seduto alla macchina, cuscinetto sulle ginocchia",
+      "Punte dei piedi sul bordo della pedana",
+      "Scendi con i talloni il piu' possibile (stretch)",
+      "Spingi in alto sulle punte dei piedi",
+      "Tieni la contrazione in alto per 1-2 secondi",
+    ],
+    common_errors: ["Range di movimento ridotto", "Andare troppo veloce", "Rimbalzare in basso"],
+    tip: "Il soleo (seduto) si allena meglio con reps alte e pause in alto. Lento e controllato."
+  },
+  c1: {
+    name: "Lat machine presa larga",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <line x1="20" y1="15" x2="100" y2="15" class="weight"/>
+      <line x1="60" y1="45" x2="60" y2="85"/>
+      <circle cx="60" cy="37" r="8"/>
+      <line x1="60" y1="48" x2="35" y2="30" class="moving"/>
+      <line x1="60" y1="48" x2="85" y2="30" class="moving"/>
+      <line x1="60" y1="85" x2="48" y2="118"/>
+      <line x1="60" y1="85" x2="72" y2="118"/>
+    </svg>`,
+    tips: [
+      "Presa larga, leggermente piu' larga delle spalle",
+      "Petto in fuori, leggera inclinazione indietro",
+      "Tira la barra verso la parte alta del petto",
+      "Concentrati sulle scapole: avvicinale mentre tiri",
+      "Controlla la risalita senza lasciare andare il peso",
+    ],
+    common_errors: ["Tirare con le braccia invece che con la schiena", "Inclinarsi troppo indietro", "Non completare il ROM"],
+    tip: "Immagina di tirare con i gomiti, non con le mani. Attiva meglio i dorsali."
+  },
+  c2: {
+    name: "Lat machine presa neutra stretta",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <line x1="50" y1="15" x2="70" y2="15" class="weight"/>
+      <line x1="60" y1="45" x2="60" y2="85"/>
+      <circle cx="60" cy="37" r="8"/>
+      <line x1="60" y1="48" x2="50" y2="28" class="moving"/>
+      <line x1="60" y1="48" x2="70" y2="28" class="moving"/>
+      <line x1="60" y1="85" x2="48" y2="118"/>
+      <line x1="60" y1="85" x2="72" y2="118"/>
+    </svg>`,
+    tips: [
+      "Usa la maniglia a presa neutra (palmi uno verso l'altro)",
+      "Stessi principi della presa larga",
+      "La presa stretta enfatizza la parte bassa dei dorsali",
+      "Porta la maniglia verso lo sterno",
+    ],
+    common_errors: ["Usare troppo i bicipiti", "Non portare i gomiti abbastanza indietro"],
+    tip: "Variare la presa permette di colpire diverse porzioni del dorsale."
+  },
+  c3: {
+    name: "Rematore chest-supported",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <line x1="30" y1="40" x2="80" y2="70" stroke="var(--text-dim)" stroke-width="2"/>
+      <circle cx="42" cy="40" r="8"/>
+      <line x1="45" y1="45" x2="70" y2="60"/>
+      <line x1="50" y1="50" x2="42" y2="80" class="moving"/>
+      <line x1="65" y1="58" x2="57" y2="88" class="moving"/>
+      <line x1="70" y1="65" x2="80" y2="95"/>
+      <line x1="70" y1="65" x2="90" y2="90"/>
+    </svg>`,
+    tips: [
+      "Petto appoggiato sulla panca inclinata a 45 gradi",
+      "Braccia penzoloni con un manubrio per mano",
+      "Tira i manubri verso i fianchi stringendo le scapole",
+      "Gomiti vicini al corpo",
+      "Scendi lentamente in posizione di partenza",
+    ],
+    common_errors: ["Staccare il petto dalla panca", "Usare lo slancio", "Gomiti troppo larghi"],
+    tip: "Il supporto del petto elimina il cheating e isola la schiena. Meno peso, piu' qualita'."
+  },
+  c4: {
+    name: "Pulley da seduto",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <line x1="60" y1="45" x2="60" y2="85"/>
+      <circle cx="60" cy="37" r="8"/>
+      <line x1="60" y1="55" x2="30" y2="60" class="moving"/>
+      <line x1="60" y1="55" x2="30" y2="55" class="moving"/>
+      <line x1="60" y1="85" x2="48" y2="115"/>
+      <line x1="60" y1="85" x2="72" y2="115"/>
+    </svg>`,
+    tips: [
+      "Seduto con i piedi sugli appoggi, ginocchia leggermente flesse",
+      "Petto in fuori, schiena dritta",
+      "Tira la maniglia verso l'ombelico",
+      "Stringi le scapole a fine trazione",
+      "Torna avanti controllando, senza arrotondare la schiena",
+    ],
+    common_errors: ["Dondolare avanti e indietro", "Arrotondare la schiena", "Tirare solo con le braccia"],
+    tip: "Mantieni il busto fermo. Il movimento e' solo delle braccia e delle scapole."
+  },
+  c5: {
+    name: "Face pull al cavo",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <line x1="60" y1="45" x2="60" y2="85"/>
+      <circle cx="60" cy="37" r="8"/>
+      <line x1="60" y1="48" x2="40" y2="38" class="moving"/>
+      <line x1="60" y1="48" x2="80" y2="38" class="moving"/>
+      <line x1="60" y1="85" x2="48" y2="118"/>
+      <line x1="60" y1="85" x2="72" y2="118"/>
+    </svg>`,
+    tips: [
+      "Cavo all'altezza del viso con corda",
+      "Tira la corda verso il viso, aprendo i gomiti",
+      "A fine movimento le mani sono ai lati della testa",
+      "Ruota esternamente le spalle",
+      "Fondamentale per la salute delle spalle",
+    ],
+    common_errors: ["Tirare troppo in basso (diventa un row)", "Non ruotare esternamente", "Usare troppo peso"],
+    tip: "Esercizio chiave per postura e prevenzione infortuni. Non trascurarlo!"
+  },
+  c6: {
+    name: "Curl su panca inclinata 60 gradi",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <line x1="35" y1="35" x2="75" y2="70" stroke="var(--text-dim)" stroke-width="2"/>
+      <circle cx="45" cy="38" r="8"/>
+      <line x1="48" y1="43" x2="65" y2="58"/>
+      <line x1="52" y1="48" x2="48" y2="75" class="moving"/>
+      <line x1="65" y1="60" x2="60" y2="88" class="moving"/>
+      <line x1="65" y1="65" x2="75" y2="95"/>
+      <line x1="65" y1="65" x2="85" y2="90"/>
+    </svg>`,
+    tips: [
+      "Sdraiato su panca inclinata a 60 gradi",
+      "Braccia penzoloni ai lati con manubri",
+      "Curl classico portando i manubri alle spalle",
+      "Gomiti fermi, non portarli in avanti",
+      "L'inclinazione crea piu' stretch sul bicipite",
+    ],
+    common_errors: ["Dondolare i gomiti avanti", "Usare lo slancio del corpo", "Non scendere completamente"],
+    tip: "Lo stretch in basso e' la parte piu' preziosa dell'esercizio. Non tagliarlo."
+  },
+  c7: {
+    name: "Hammer curl",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <line x1="60" y1="45" x2="60" y2="85"/>
+      <circle cx="60" cy="37" r="8"/>
+      <line x1="60" y1="55" x2="40" y2="70"/>
+      <line x1="40" y1="70" x2="42" y2="55" class="moving"/>
+      <line x1="60" y1="55" x2="80" y2="70"/>
+      <line x1="80" y1="70" x2="78" y2="55" class="moving"/>
+      <line x1="60" y1="85" x2="48" y2="118"/>
+      <line x1="60" y1="85" x2="72" y2="118"/>
+    </svg>`,
+    tips: [
+      "In piedi, manubri ai lati con presa neutra (pollici in alto)",
+      "Curl verso le spalle mantenendo la presa neutra",
+      "Gomiti fermi lungo i fianchi",
+      "Alterna le braccia o falle insieme",
+    ],
+    common_errors: ["Ruotare il polso durante il movimento", "Dondolare il corpo", "Gomiti che si spostano avanti"],
+    tip: "Lavora il brachiale e il brachioradiale oltre al bicipite. Ottimo per braccia piu' spesse."
+  },
+  c8: {
+    name: "Spider curl su panca inclinata",
+    svg: `<svg class="stick-figure" viewBox="0 0 120 140">
+      <line x1="30" y1="70" x2="80" y2="40" stroke="var(--text-dim)" stroke-width="2"/>
+      <circle cx="70" cy="42" r="8"/>
+      <line x1="65" y1="47" x2="45" y2="58"/>
+      <line x1="55" y1="53" x2="52" y2="80" class="moving"/>
+      <line x1="45" y1="60" x2="35" y2="90"/>
+      <line x1="45" y1="60" x2="25" y2="85"/>
+    </svg>`,
+    tips: [
+      "A pancia in giu' sulla panca inclinata",
+      "Braccio pende lungo lo schienale della panca",
+      "Curl portando il manubrio verso la spalla",
+      "Il braccio e' completamente isolato contro la panca",
+      "Scendi lentamente per massimo stretch",
+    ],
+    common_errors: ["Muovere il gomito", "Usare lo slancio", "Range di movimento incompleto"],
+    tip: "Isolamento puro del bicipite. Usa meno peso del solito e concentrati sulla contrazione."
+  }
+};
+
 // ============================================================
 // DATA: Workout Program with Muscle Groups
 // ============================================================
@@ -498,7 +1064,7 @@ const PROGRAM = {
       {
         name: "Petto",
         exercises: [
-          { id:"a1", name:"Panca inclinata con manubri (30\u00b0)", sets:4, repsRange:"6-8", startWeight:14, unit:"kg/manubrio" },
+          { id:"a1", name:"Panca inclinata con manubri (30\u00b0)", sets:3, repsRange:"6-8", startWeight:14, unit:"kg/manubrio" },
           { id:"a2", name:"Chest press alla macchina", sets:3, repsRange:"8-10", startWeight:45, unit:"kg" },
           { id:"a3", name:"Croci ai cavi (orizzontali)", sets:3, repsRange:"10-12", startWeight:7.5, unit:"kg/lato" },
           { id:"a4", name:"Croci ai cavi dal basso verso l'alto", sets:3, repsRange:"10-12", startWeight:6, unit:"kg/lato" },
@@ -527,7 +1093,7 @@ const PROGRAM = {
       {
         name: "Quadricipiti",
         exercises: [
-          { id:"b1", name:"Squat bulgaro", sets:4, repsRange:"8", startWeight:10, unit:"kg/manubrio" },
+          { id:"b1", name:"Squat bulgaro", sets:3, repsRange:"8", startWeight:10, unit:"kg/manubrio" },
           { id:"b2", name:"Leg press 45\u00b0", sets:4, repsRange:"8-10", startWeight:100, unit:"kg" },
           { id:"b3", name:"Leg extension", sets:3, repsRange:"10-12", startWeight:35, unit:"kg" },
         ]
@@ -577,7 +1143,6 @@ const PROGRAM = {
   }
 };
 
-// Helper to get flat exercise list for a day
 function getDayExercises(day) {
   const exercises = [];
   PROGRAM[day].groups.forEach(g => g.exercises.forEach(e => exercises.push(e)));
@@ -592,6 +1157,7 @@ let currentView = 'workout';
 let historyFilter = 'all';
 let progressDay = 'A';
 let currentInputs = {};
+let collapsedGroups = {};
 
 function getData() {
   try {
@@ -692,7 +1258,45 @@ function getWeightIncrement(currentWeight, unit) {
 }
 
 // ============================================================
-// RENDER EXERCISES (grouped by muscle)
+// TUTORIALS
+// ============================================================
+function showTutorial(exerciseId) {
+  event.stopPropagation();
+  const tut = TUTORIALS[exerciseId];
+  if (!tut) return;
+
+  document.getElementById('tutorialTitle').textContent = tut.name;
+
+  let html = '';
+  html += `<div class="stick-figure-container">${tut.svg}</div>`;
+  html += `<h3>Come eseguirlo</h3><ul>`;
+  tut.tips.forEach(t => html += `<li>${t}</li>`);
+  html += `</ul>`;
+  html += `<h3>Errori comuni</h3><ul>`;
+  tut.common_errors.forEach(e => html += `<li>${e}</li>`);
+  html += `</ul>`;
+  html += `<div class="tip">${tut.tip}</div>`;
+
+  document.getElementById('tutorialContent').innerHTML = html;
+  document.getElementById('tutorialModal').classList.add('active');
+}
+
+function closeTutorial() {
+  document.getElementById('tutorialModal').classList.remove('active');
+}
+
+// ============================================================
+// MUSCLE GROUP TOGGLE
+// ============================================================
+function toggleGroup(day, groupName) {
+  const key = day + '_' + groupName;
+  collapsedGroups[key] = !collapsedGroups[key];
+  const el = document.getElementById('group-' + key.replace(/\s/g, '_'));
+  if (el) el.classList.toggle('collapsed');
+}
+
+// ============================================================
+// RENDER EXERCISES
 // ============================================================
 function renderExercises() {
   const container = document.getElementById('exerciseList');
@@ -700,7 +1304,16 @@ function renderExercises() {
   let html = '';
 
   day.groups.forEach(group => {
-    html += `<div class="muscle-group"><div class="muscle-group-title">${group.name}</div></div>`;
+    const groupKey = currentDay + '_' + group.name;
+    const isCollapsed = collapsedGroups[groupKey];
+    const safeKey = groupKey.replace(/\s/g, '_');
+
+    html += `<div class="muscle-group ${isCollapsed ? 'collapsed' : ''}" id="group-${safeKey}">`;
+    html += `<div class="muscle-group-header" onclick="toggleGroup('${currentDay}','${group.name}')">`;
+    html += `<span class="muscle-group-title">${group.name}</span>`;
+    html += `<span class="muscle-group-chevron">\u25BC</span>`;
+    html += `</div>`;
+    html += `<div class="muscle-group-exercises">`;
 
     group.exercises.forEach(ex => {
       const lastData = getLastExerciseData(currentDay, ex.id);
@@ -710,7 +1323,10 @@ function renderExercises() {
       html += `<div class="exercise-card open" id="card-${ex.id}">`;
       html += `<div class="exercise-header" onclick="toggleCard('${ex.id}')">`;
       html += `<span class="exercise-name">${ex.name}</span>`;
+      html += `<div class="exercise-actions">`;
       html += `<span class="exercise-meta">${ex.sets}x${ex.repsRange}</span>`;
+      html += `<button class="tutorial-btn" onclick="showTutorial('${ex.id}')" title="Tutorial">?</button>`;
+      html += `</div>`;
       html += `</div>`;
       html += `<div class="exercise-body">`;
 
@@ -725,10 +1341,10 @@ function renderExercises() {
       html += `<div class="suggestion">${suggestion.text}</div>`;
 
       html += `<div style="display:flex;gap:6px;margin-bottom:4px;">`;
-      html += `<div style="width:44px"></div>`;
+      html += `<div style="width:36px"></div>`;
       html += `<div class="set-input-group"><div class="input-label">Peso (${ex.unit})</div></div>`;
-      html += `<div style="width:56px"><div class="input-label">Reps</div></div>`;
-      html += `<div style="width:48px"><div class="input-label">RIR</div></div>`;
+      html += `<div style="width:52px"><div class="input-label">Reps</div></div>`;
+      html += `<div style="width:44px"><div class="input-label">RIR</div></div>`;
       html += `</div>`;
 
       for (let i = 0; i < ex.sets; i++) {
@@ -737,17 +1353,19 @@ function renderExercises() {
         const prevRir = savedInputs ? savedInputs[i]?.rir : '';
 
         html += `<div class="set-row">`;
-        html += `<span class="set-label">Set ${i+1}</span>`;
+        html += `<span class="set-label">S${i+1}</span>`;
         html += `<div class="set-input-group">`;
         html += `<input type="number" class="set-input" id="${ex.id}-w-${i}" value="${prevWeight}" step="0.5" inputmode="decimal" placeholder="-" onchange="onInputChange('${ex.id}')">`;
         html += `</div>`;
-        html += `<input type="number" class="set-input" id="${ex.id}-r-${i}" value="${prevReps}" style="width:56px;flex:none" inputmode="numeric" placeholder="-" onchange="onInputChange('${ex.id}')">`;
-        html += `<input type="number" class="set-input" id="${ex.id}-rir-${i}" value="${prevRir}" style="width:48px;flex:none" inputmode="numeric" placeholder="-" min="0" max="5" onchange="onInputChange('${ex.id}')">`;
+        html += `<input type="number" class="set-input" id="${ex.id}-r-${i}" value="${prevReps}" style="width:52px;flex:none" inputmode="numeric" placeholder="-" onchange="onInputChange('${ex.id}')">`;
+        html += `<input type="number" class="set-input" id="${ex.id}-rir-${i}" value="${prevRir}" style="width:44px;flex:none" inputmode="numeric" placeholder="-" min="0" max="5" onchange="onInputChange('${ex.id}')">`;
         html += `</div>`;
       }
 
       html += `</div></div>`;
     });
+
+    html += `</div></div>`;
   });
 
   container.innerHTML = html;
